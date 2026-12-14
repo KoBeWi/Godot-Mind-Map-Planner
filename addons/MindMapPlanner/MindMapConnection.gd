@@ -90,8 +90,9 @@ func _notification(what: int) -> void:
 
 func _on_input_handler_gui_input(event: InputEvent) -> void:
 	var mb := event as InputEventMouseButton
-	if mb and mb.pressed and mb.button_index == MOUSE_BUTTON_LEFT:
-		selected.emit()
+	if mb and mb.button_index == MOUSE_BUTTON_LEFT:
+		if mb.pressed:
+			selected.emit()
 		get_viewport().set_input_as_handled()
 
 func _draw() -> void:
@@ -156,3 +157,7 @@ func _draw() -> void:
 	dir = dir.rotated(PI * 0.5) * 8
 	draw_line(point1 + dir, point2 + dir, selection_color, -1)
 	draw_line(point1 - dir, point2 - dir, selection_color, -1)
+	
+	const font_size = 40
+	draw_string(EditorInterface.get_editor_theme().default_font, point1 + dir, "1", HORIZONTAL_ALIGNMENT_CENTER, -1, font_size, selection_color)
+	draw_string(EditorInterface.get_editor_theme().default_font, point2 + dir, "2", HORIZONTAL_ALIGNMENT_CENTER, -1, font_size, selection_color)

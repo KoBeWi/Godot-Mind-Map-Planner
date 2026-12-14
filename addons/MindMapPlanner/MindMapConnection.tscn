@@ -30,7 +30,7 @@ metadata/_edit_use_anchors_ = true
 [node name="InputHandler" type="Control" parent="." unique_id=1098786969]
 unique_name_in_owner = true
 custom_maximum_size = Vector2(-1, 20)
-layout_mode = 3
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -43,5 +43,6 @@ offset_bottom = 10.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_filter = 1
 
 [connection signal="gui_input" from="InputHandler" to="." method="_on_input_handler_gui_input"]
