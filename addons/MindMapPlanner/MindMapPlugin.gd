@@ -14,7 +14,9 @@ func _enter_tree() -> void:
 	add_dock(dock)
 
 func _exit_tree() -> void:
-	remove_dock(dock)
+	if not EditorInterface.is_exiting():
+		remove_dock(dock)
+		dock.queue_free()
 
 func _on_setting_changed(setting: String, new_value: Variant) -> void:
 	dock.map_path = new_value
