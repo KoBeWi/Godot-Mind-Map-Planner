@@ -454,22 +454,28 @@ func _on_canvas_gui_input(event: InputEvent) -> void:
 	
 	var mm := event as InputEventMouseMotion
 	if mm:
-		if mm.position.x >= canvas.get_end().x:
-			canvas.warp_mouse(Vector2(0, mm.position.y))
+		var warped: bool
+		if mm.position.x >= canvas.size.x:
+			canvas.warp_mouse(Vector2(mm.position.x - canvas.size.x, mm.position.y))
 			panning_from.x -= canvas.size.x
-		elif mm.position.x <= 0:
-			canvas.warp_mouse(Vector2(canvas.size.x, mm.position.y))
+			warped = true
+		elif mm.position.x < 0:
+			canvas.warp_mouse(Vector2(canvas.size.x + mm.position.x, mm.position.y))
 			panning_from.x += canvas.size.x
+			warped = true
 		
-		if mm.position.y >= canvas.get_end().y:
-			canvas.warp_mouse(Vector2(mm.position.x, 0))
+		if mm.position.y >= canvas.size.y:
+			canvas.warp_mouse(Vector2(mm.position.x, mm.position.y - canvas.size.y))
 			panning_from.y -= canvas.size.y
-		elif mm.position.y <= 0:
-			canvas.warp_mouse(Vector2(mm.position.x, canvas.size.y))
+			warped = true
+		elif mm.position.y < 0:
+			canvas.warp_mouse(Vector2(mm.position.x, canvas.size.y + mm.position.y))
 			panning_from.y += canvas.size.y
+			warped = true
 		
-		node_transform.position = panning_origin + (mm.position - panning_from)
-		connection_transform.position = node_transform.position
+		if not warped:
+			node_transform.position = panning_origin + (mm.position - panning_from)
+			connection_transform.position = node_transform.position
 
 func _recenter_view() -> void:
 	var center := Vector2()
