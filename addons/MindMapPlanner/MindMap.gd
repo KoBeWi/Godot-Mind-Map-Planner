@@ -489,7 +489,7 @@ class MindGraph:
 	var default_node: MindMap.MindNode
 	var default_connection: MindMap.MindConnection
 	
-	var background_color := Color("29282e")
+	var background_color := Color("404040")
 	var selection_color := Color.WHITE
 	
 	signal changed

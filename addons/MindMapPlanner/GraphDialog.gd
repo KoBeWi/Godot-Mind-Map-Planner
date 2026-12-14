@@ -170,6 +170,10 @@ func _on_graph_list_item_edited() -> void:
 		var graph := graphs[item.get_index()]
 		var old_name := graph.name
 		var new_name := item.get_text(0)
+		
+		if old_name == new_name:
+			return
+		
 		graph.name = new_name
 		
 		var undo_redo := MindMap.MindDock.singleton.undo_redo
