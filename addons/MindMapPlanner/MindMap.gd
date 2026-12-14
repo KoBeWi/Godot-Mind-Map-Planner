@@ -414,6 +414,11 @@ func _on_canvas_gui_input(event: InputEvent) -> void:
 					node_transform.add_child(node)
 					node_transform.move_child(node, index))
 				undo_redo.add_undo_reference(node)
+				
+				for connection in graph.connections:
+					if connection.node1 == node or connection.node2 == node:
+						remove_connection(connection)
+				
 				undo_redo.commit_action()
 				
 				selected_node = null
